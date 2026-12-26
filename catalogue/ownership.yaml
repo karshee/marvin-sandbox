@@ -1,0 +1,13 @@
+# The team named here is the value of the Owner tag, exactly as written.
+teams:
+  parcel-tracking: Scans, events and the public tracking page
+  depot-systems: Labels and everything a depot prints
+  data-platform: Databases and long-term archives
+
+owns:
+  - team: parcel-tracking
+    resources: [aws_sqs_queue.scans, aws_sqs_queue.scans_dead, aws_dynamodb_table.events]
+  - team: depot-systems
+    resources: [aws_s3_bucket.labels, aws_sns_topic.label_failures]
+  - team: data-platform
+    resources: [aws_s3_bucket.archive, aws_db_instance.parcels]
