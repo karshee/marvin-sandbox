@@ -4,6 +4,7 @@ resource "aws_s3_bucket" "archive" {
   tags = {
     Service   = "archive"
     Retention = "7-years"
+    Owner     = "data-platform"
   }
 }
 

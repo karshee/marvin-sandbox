@@ -9,12 +9,17 @@ resource "aws_sqs_queue" "scans" {
 
   tags = {
     Service = "tracking"
+    Owner   = "parcel-tracking"
   }
 }
 
 resource "aws_sqs_queue" "scans_dead" {
   name                      = "norhaven-scans-dead"
   message_retention_seconds = 1209600
+
+  tags = {
+    Owner = "parcel-tracking"
+  }
 }
 
 resource "aws_dynamodb_table" "events" {
